@@ -1,0 +1,119 @@
+:root {
+  --bg-primary: #f0f2f7;
+  --bg-surface: #e8ebf2;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #eef0f6;
+  --bg-active: #e4e8f4;
+
+  --color-primary: #5b52e8;
+  --color-primary-hover: #4740d4;
+  --color-primary-dim: #5b52e812;
+  --color-primary-subtle: #5b52e825;
+  --color-secondary: #d91a74;
+  --color-accent: #0ea5c9;
+
+  --text-primary: #1a1d2e;
+  --text-secondary: #475569;
+  --text-muted: #7c8499;
+  --text-disabled: #b0b8cc;
+
+  --border-subtle: #dde1ec;
+  --border-default: #cdd3e2;
+  --border-strong: #b3bcd4;
+
+  --rasci-r: #2563eb;
+  --rasci-r-bg: #2563eb14;
+  --rasci-a: #dc2626;
+  --rasci-a-bg: #dc262614;
+  --rasci-s: #059669;
+  --rasci-s-bg: #05966914;
+  --rasci-c: #d97706;
+  --rasci-c-bg: #d9770614;
+  --rasci-i: #7c3aed;
+  --rasci-i-bg: #7c3aed14;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 20px rgba(91, 82, 232, 0.18);
+
+  --sidebar-width: 250px;
+  --transition: 200ms ease;
+  --transition-fast: 120ms ease;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

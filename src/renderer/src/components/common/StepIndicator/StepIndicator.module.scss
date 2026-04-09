@@ -1,0 +1,106 @@
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--radius-md);
+  text-align: left;
+  width: 100%;
+  transition: background-color var(--transition-fast);
+  color: var(--text-muted);
+
+  &:not(:disabled):hover {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+  }
+
+  &.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &.completed {
+    color: var(--text-secondary);
+
+    .stepNum {
+      background: var(--color-primary-dim);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+  }
+
+  &.active {
+    background: var(--color-primary-dim);
+    color: var(--text-primary);
+
+    .stepNum {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 12px rgba(124, 111, 247, 0.5);
+    }
+
+    .stepLabel {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+  }
+}
+
+.stepNum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-default);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background-color var(--transition), border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  min-width: 0;
+}
+
+.stepLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+}
+
+.stepDesc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.connector {
+  width: 1px;
+  height: 18px;
+  background: var(--border-subtle);
+  margin-left: calc(0.75rem + 14px);
+  transition: background-color var(--transition);
+
+  &.connectorDone {
+    background: var(--color-primary);
+    opacity: 0.5;
+  }
+}

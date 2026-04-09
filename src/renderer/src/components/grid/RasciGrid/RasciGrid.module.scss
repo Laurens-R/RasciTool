@@ -1,0 +1,244 @@
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legendLabel {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Scroll wrapper */
+.gridScroll {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+/* Grid layout using CSS grid */
+.grid {
+  display: grid;
+  /* [drag-handle] [activity-name] [role cols...] */
+  grid-template-columns: 28px minmax(180px, 240px) repeat(var(--col-count, 1), minmax(96px, 1fr));
+  min-width: max-content;
+}
+
+/* Header row */
+.headerRow {
+  display: contents;
+}
+
+.cornerCell {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-default);
+  border-right: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.activityHeaderCell {
+  padding: 0.7rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-default);
+  border-right: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Role header cells */
+.roleHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 0.5rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-default);
+  border-right: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background-color var(--transition);
+
+  &:hover .colDragHandle { opacity: 0.8; }
+
+  &.draggingCol {
+    background: var(--bg-active);
+    border-color: var(--color-primary);
+  }
+}
+
+.colDragHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0.2;
+  cursor: grab;
+  padding: 0.2rem;
+  border-radius: var(--radius-xs);
+  transition: opacity var(--transition-fast);
+
+  &:active { cursor: grabbing; }
+}
+
+.roleColorBar {
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.roleName {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Activity rows */
+.row {
+  display: contents;
+
+  & > * {
+    border-bottom: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  &:last-child > * { border-bottom: none; }
+
+  &:hover > * { background: var(--bg-hover); }
+
+  &.draggingRow > * {
+    background: var(--bg-active);
+  }
+}
+
+.rowHandleCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+
+  .rowDragHandle {
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  .row:hover & .rowDragHandle { opacity: 0.6; }
+}
+
+.rowDragHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: grab;
+  padding: 0.25rem;
+  border-radius: var(--radius-xs);
+
+  &:active { cursor: grabbing; }
+}
+
+.activityLabel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0.65rem 1rem;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-default) !important;
+}
+
+.activityName {
+  font-size: 0.855rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.activityDesc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+/* Cell wrapper */
+.cellWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  background: var(--bg-card);
+  min-height: 52px;
+}
+
+/* Drag overlays */
+.dragOverlayRow {
+  padding: 0.6rem 1.25rem;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.855rem;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  pointer-events: none;
+}
+
+.dragOverlayCol {
+  padding: 0.4rem 0.75rem;
+  background: var(--bg-elevated);
+  border: 1.5px solid;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.78rem;
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+}
+
+/* Hint bar */
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  padding-top: 0.25rem;
+}

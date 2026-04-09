@@ -1,0 +1,83 @@
+.titleBar {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  min-height: 36px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  -webkit-app-region: drag;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.appNameRegion {
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 14px;
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+}
+
+.appName {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.fileToolbarRegion {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  -webkit-app-region: no-drag;
+  flex-shrink: 0;
+}
+
+.dragRegion {
+  flex: 1;
+  height: 100%;
+  -webkit-app-region: drag;
+}
+
+.controls {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  /* Buttons must NOT be draggable */
+  -webkit-app-region: no-drag;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 100%;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+
+  &:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  &:active {
+    background: var(--bg-active);
+  }
+}
+
+.closeBtn {
+  &:hover {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  &:active {
+    background: #b91c1c;
+    color: #fff;
+  }
+}

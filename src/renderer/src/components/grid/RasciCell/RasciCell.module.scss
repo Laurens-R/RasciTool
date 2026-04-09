@@ -1,0 +1,47 @@
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+
+  &:hover {
+    background: var(--bg-hover);
+  }
+
+  &.open {
+    background: var(--bg-active);
+  }
+
+  &.hasValue {
+    &:hover {
+      background: var(--bg-hover);
+      transform: scale(1.05);
+    }
+  }
+}
+
+.emptyDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-default);
+  transition: background-color var(--transition-fast);
+
+  .trigger:hover & {
+    background: var(--color-primary);
+    width: 8px;
+    height: 8px;
+  }
+}
